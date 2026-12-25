@@ -29,6 +29,17 @@ It uses stty commands to disable console buffering,
 then runs the app, then resets the console back to normal.
 This makes keyboard commands in the app respond instantly.
 
+# Resolution
+
+The C version of this program uses **long double**, which on Linux with cc
+is an 80-bit floating point.
+Java doesn't support this data type.
+Its highest resolution float is **double**, which is 64 bits.
+This limits how far you can zoom into the graph,
+to a height of around 10^-12.
+When you reach this limit the graph starts to appear "chunky",
+because the floating point precision is bigger than the screen pixels.
+
 # Performance
 
 Performance is similar, though the Java version is slightly **faster**.
