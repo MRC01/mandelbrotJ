@@ -3,7 +3,6 @@ Mandelbrot set grapher in Java
 
 After resurrecting my old Mandelbrot grapher from the 1980s in C, I was inspired to port it to Java.
 This way it can run on any computer.
-Like the C version, it is also multi-threaded. It automatically sets the threads to the number of cores available, unless overridden by the user.
 It works in any version of Java 1.8 or later and uses Java's built-in Swing for graphics.
 
 To compile:
@@ -63,3 +62,5 @@ and pointers to the panel and main classes.
 This state adds a performance penalty to re-creating threads.
 To avoid this, the **MBWorker** class is a wrapper that acts like a re-usable thread.
 It stores the state and delegates thread **start()** and **join()** to a lightweight disposable Thread subclass.
+Java makes it easy to ask the system how many cores are available.
+It sets the default equal to this, thus should be close to optimal on any system.
