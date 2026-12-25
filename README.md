@@ -44,7 +44,7 @@ Each thread has its own buffer where it writes its data.
 When all the threads are done,
 the main thread reads the buffers and sets points on the screen.
 
-In Java, the buffer is a java.awt.image.BufferedImage.
+In Java, the buffer is a **java.awt.image.BufferedImage**.
 Each thread writes its data to the Buffered Image,
 then the main thread tells Java graphics to draw it.
 This eliminates the need to read the buffer and set the points manually.
