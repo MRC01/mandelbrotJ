@@ -40,23 +40,23 @@ public class MBMain extends Object
 	MBWorker	worker[];
 
 	protected static void PrintHelp() {
-		System.out.println("mandelbrot {x y height xSize ySize iters threads}");
-		System.out.println("\tx y: the upper left coordinate (default -2.1 1.2)");
-		System.out.println("\theight: vertical coordinate range (default 2.4)");
-		System.out.println("\txSize ySize: size in pixels of display window");
-		System.out.println("\titers: iteration count before assuming convergence");
-		System.out.println("\tthreads: how many threads to use for processing");
-		System.out.println("The entire set resides within x=(-2, 1/2), y=(-1.2, 1.2).");
-		System.out.println("The width of the domain rectangle will be height*aspect ratio.");
-		System.out.println("All parameters are optional");
-		System.out.println("Commands while displayed:");
-		System.out.println("\tp: print current region parameters");
-		System.out.println("\t?: print this help screen");
-		System.out.println("\t0: set default view");
-		System.out.println("\th,j,k,l: same as Vi - left, down, up, right (shift faster)");
-		System.out.println("\tu,m: zoom out and in (shift faster)");
-		System.out.println("\ti,I: iterations: less (faster) / more (slower)");
-		System.out.println("\ts,c: shaded / colored");
+		System.out.println("mandelbrot {x y height xSize ySize iters threads}\r");
+		System.out.println("\tx y: the upper left coordinate (default -2.1 1.2)\r");
+		System.out.println("\theight: vertical coordinate range (default 2.4)\r");
+		System.out.println("\txSize ySize: size in pixels of display window\r");
+		System.out.println("\titers: iteration count before assuming convergence\r");
+		System.out.println("\tthreads: how many threads to use for processing\r");
+		System.out.println("The entire set resides within x=(-2, 1/2), y=(-1.2, 1.2)\r");
+		System.out.println("The width of the domain rectangle will be height*aspect ratio\r");
+		System.out.println("All parameters are optional\r");
+		System.out.println("Commands while displayed:\r");
+		System.out.println("\tp: print current region parameters\r");
+		System.out.println("\t?: print this help screen\r");
+		System.out.println("\t0: set default view\r");
+		System.out.println("\th,j,k,l: same as Vi - left, down, up, right (shift faster)\r");
+		System.out.println("\tu,m: zoom out and in (shift faster)\r");
+		System.out.println("\ti,I: iterations: less (faster) / more (slower)\r");
+		System.out.println("\ts,c: shaded / colored\r");
 	}
 
 	void PrintRegion() {
