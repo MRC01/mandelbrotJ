@@ -15,9 +15,7 @@ import javax.swing.*;
 */
 class MBPanel extends JPanel
 {
-	static int	initShade = 0,
-				shades[],
-				initColor = 0,
+	static int	shades[],
 				colors[],
 				colorPalette[][] = {
 				{255, 0, 0}			// red1
@@ -123,7 +121,7 @@ class MBPanel extends JPanel
 	}
 
 	/* Call this to set a point to a color.
-		NOTE: this only sets the image buffer;
+		NOTE: this only sets the off-screen (non-displayed) buffer;
 		it's thread-safe and does not access graphics.
 	*/
 	public void setPoint(int x, int y, int c)
