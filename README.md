@@ -7,12 +7,15 @@ It is multi-threaded. It automatically sets the threads to the number of cores a
 It also uses graphics in Java Swing.
 
 To compile:
+
 javac mandelbrot/*.java
 
 To build the JAR:
+
 jar -cfe mandelbrot.jar mandelbrot.MBMain mandelbrot/*.class
 
 To run it:
+
 java -jar mandelbrot.jar
 
 The shell script mbrun.sh is useful because (on Linux) it disables console buffering,
