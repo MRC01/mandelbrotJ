@@ -4,7 +4,7 @@ Mandelbrot set grapher in Java
 After resurrecting my old Mandelbrot grapher from the 1980s in C, I was inspired to port it to Java.
 This way it can run on any computer.
 Like the C version, it is also multi-threaded. It automatically sets the threads to the number of cores available, unless overridden by the user.
-It uses graphics in Java Swing.
+It works in any version of Java 1.8 or later and uses Java's built-in Swing for graphics.
 
 To compile:
 
