@@ -46,7 +46,6 @@ public class MBMain extends Object
 		System.out.println("\txSize ySize: size in pixels of display window");
 		System.out.println("\titers: iteration count before assuming convergence");
 		System.out.println("\tthreads: how many threads to use for processing");
-		System.out.println("\tshade: if specified, grey-shade instead of color");
 		System.out.println("The entire set resides within x=(-2, 1/2), y=(-1.2, 1.2).");
 		System.out.println("The width of the domain rectangle will be height*aspect ratio.");
 		System.out.println("All parameters are optional");
@@ -70,7 +69,6 @@ public class MBMain extends Object
 		height = HEIGHT;
 		iters = ITERS;
 		tCount = Runtime.getRuntime().availableProcessors();
-		System.out.printf("Threads: %d\r\n", tCount);
 	}
 
 	void ComputeRegion() {
@@ -85,7 +83,7 @@ public class MBMain extends Object
 	{
 		MBMain		me;
 
-		if(args.length == 2 && args[1].equals("?")) {
+		if(args.length == 1 && args[0].equals("?")) {
 			PrintHelp();
 			System.exit(1);
 		}
@@ -105,20 +103,20 @@ public class MBMain extends Object
 		MaxSx = XSIZE;
 		MaxSy = YSIZE;
 		SetDefaultParams();
-		if(args.length > 2) {
-			stx = Double.parseDouble(args[1]);
-			sty = Double.parseDouble(args[2]);
+		if(args.length > 1) {
+			stx = Double.parseDouble(args[0]);
+			sty = Double.parseDouble(args[1]);
 		}
-		if(args.length > 3)
-			height = Double.parseDouble(args[3]);
-		if(args.length > 5) {
-			MaxSx = Integer.parseInt(args[4]);
-			MaxSy = Integer.parseInt(args[5]);
+		if(args.length > 2)
+			height = Double.parseDouble(args[2]);
+		if(args.length > 4) {
+			MaxSx = Integer.parseInt(args[3]);
+			MaxSy = Integer.parseInt(args[4]);
 		}
+		if(args.length > 5)
+			iters = Integer.parseInt(args[5]);
 		if(args.length > 6)
-			iters = Integer.parseInt(args[6]);
-		if(args.length > 7)
-			tCount = Integer.parseInt(args[7]);
+			tCount = Integer.parseInt(args[6]);
 		aspect = (double)MaxSx / (double)MaxSy;
 
 		ComputeRegion();
