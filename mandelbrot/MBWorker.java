@@ -15,7 +15,6 @@ public class MBWorker
 	public int		yStart, yEnd;
 	public MBPanel	pan;
 	public MBMain	main;
-	MBThread		myThread;
 
 	public void start()
 	{
@@ -29,10 +28,12 @@ public class MBWorker
 		myThread.join();
 	}
 
+	protected MBThread	myThread;
+
 	/* MBThread is the one-time-use Thread used by MBWorker,
 		which creates a new one every start().
 	*/
-	class MBThread extends Thread
+	protected class MBThread extends Thread
 	{
 		MBWorker	w;
 
@@ -58,7 +59,7 @@ public class MBWorker
 					}
 					if(count == w.main.iters)
 						// Converged - color black
-						c = w.pan.getColorBlack();
+						c = w.pan.COLOR_BLACK;
 					else
 						// Diverged - color based on iteration count
 						c = w.pan.getColorForCount(count);

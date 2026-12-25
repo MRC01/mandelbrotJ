@@ -11,6 +11,18 @@ import javax.swing.*;
 
 public class MBMain extends Object
 {
+	public static void main(String args[]) throws Exception
+	{
+		MBMain		me;
+
+		if(args.length == 1 && args[0].equals("?")) {
+			PrintHelp();
+			System.exit(1);
+		}
+		me = new MBMain();
+		me.run(args);
+	}
+
 	static final double	STARTX = -2.1,
 						STARTY = 1.2,
 						HEIGHT = 2.4,
@@ -79,27 +91,15 @@ public class MBMain extends Object
 		yscale = (eny - sty) / MaxSy;
 	}
 
-	public static void main(String args[]) throws Exception
-	{
-		MBMain		me;
-
-		if(args.length == 1 && args[0].equals("?")) {
-			PrintHelp();
-			System.exit(1);
-		}
-		/* Set parameters to default, then override if specified
-		 * We can't later override screen window size or shape,
-		 *	since it's created only once up front.
-		*/
-		me = new MBMain();
-		me.run(args);
-	}
-
 	protected void run(String args[]) throws Exception
 	{
 		int		ch, i;
 		boolean	skipRedraw;
 
+		/* Set parameters to default, then override if specified
+		 * We can't later override screen window size or shape,
+		 *	since it's created only once up front.
+		*/
 		MaxSx = XSIZE;
 		MaxSy = YSIZE;
 		SetDefaultParams();
@@ -224,6 +224,8 @@ public class MBMain extends Object
 			// change color scheme
 			case 's': mp.modeColor = false; break;
 			case 'c': mp.modeColor = true; break;
+			// don't redraw for unrecognized input
+			default: skipRedraw = true; break;
 			}
 		}
 		// Close the JFrame
