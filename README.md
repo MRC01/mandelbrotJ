@@ -50,7 +50,8 @@ then the main thread tells Java graphics to draw it.
 This eliminates the need to read the buffer and set the points manually.
 Because graphics are not multi-threaded, it creates 2 of these BufferedImages.
 At any given time, one is being displayed while the other is being loaded with data.
-Each time computation completes, it swaps them.
+The graphics system never "sees" the second buffer while threads are writing to it.
+Each time computation completes, it swaps the buffers.
 
 # Threading
 
